@@ -1,0 +1,118 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #ffffff;
+    max-width: 420px;
+    margin: auto;
+    padding: 16px;
+}
+
+/* HEADER */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.logo {
+    color: #ff3b3b;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.menu {
+    font-size: 26px;
+    cursor: pointer;
+}
+
+/* SERVICES */
+.services {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.card {
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 20px 10px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+}
+
+.card img {
+    width: 80px;
+    margin-bottom: 10px;
+    filter: drop-shadow(0 6px 6px rgba(0,0,0,0.2));
+}
+
+.card p {
+    font-weight: 600;
+    color: #333;
+}
+
+/* BADGES */
+.badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    padding: 4px 8px;
+    font-size: 12px;
+    border-radius: 8px;
+    color: #fff;
+}
+
+.badge.new {
+    background: #ff3b3b;
+}
+
+.badge.soon {
+    background: #000;
+}
+
+/* SEARCH BAR */
+.search-bar {
+    margin: 28px 0;
+    display: flex;
+    align-items: center;
+    background: #f2f2f2;
+    border-radius: 14px;
+    padding: 12px;
+}
+
+.search-bar input {
+    border: none;
+    outline: none;
+    background: transparent;
+    flex: 1;
+    font-size: 15px;
+    margin: 0 8px;
+}
+
+.search-bar .icon {
+    font-size: 18px;
+}
+
+.search-bar .arrow {
+    font-size: 22px;
+    color: #666;
+}
+
+/* RECENT */
+.recent {
+    text-align: center;
+    margin-top: 40px;
+    color: #b0b0b0;
+}
+
+.recent .car {
+    font-size: 42px;
+    margin-bottom: 8px;
+}

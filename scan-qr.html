@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FLEX - Scan QR Code</title>
+    <link rel="stylesheet" href="scan-qr.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+    
+    <!-- FIREBASE CORRECT -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    
+    <script>
+        // Configuration Firebase
+        const firebaseConfig = {
+            apiKey: "AIzaSyDwaX8mT0dze3AWY15mQMfbcuAolzCCvvI",
+            authDomain: "flex-421be.firebaseapp.com",
+            projectId: "flex-421be",
+            storageBucket: "flex-421be.firebasestorage.app",
+            messagingSenderId: "836521847175",
+            appId: "1:836521847175:web:e85e459dde8c58975b8b22",
+            measurementId: "G-WMVHCZ6Z7N"
+        };
+
+        // Initialiser Firebase
+        if (!firebase.apps.length) {
+            firebase.initializeApp(firebaseConfig);
+            console.log('🔥 Firebase initialisé');
+        }
+        
+        // Variables globales accessibles
+        window.db = firebase.firestore();
+        window.auth = firebase.auth();
+        
+        console.log('📊 Firestore initialisé:', typeof window.db);
+    </script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="qr-header">
+        <div class="header-left">
+            <button class="list-btn" id="listBtn" onclick="toggleHistory()">
+                <i class="fas fa-history"></i>
+            </button>
+        </div>
+        <div class="header-center">
+            <div class="flex-logo">
+                <span class="logo-f">F</span>
+                <span class="logo-lex">LEX</span>
+            </div>
+            <div class="page-title">Scan QR Code</div>
+        </div>
+        <div class="header-right">
+            <div class="scans-count" id="scansCount">0 scans</div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="qr-main">
+        <!-- Scanner Section -->
+        <section class="scanner-section" id="scannerSection">
+            <div class="scanner-header">
+                <h2><i class="fas fa-qrcode"></i> Scanner un code</h2>
+                <p class="scanner-subtitle">Scannez le QR code d'un utilisateur pour vérifier ses tickets</p>
+            </div>
+
+            <!-- Scanner Area -->
+            <div class="scanner-container">
+                <div class="scanner-frame">
+                    <div class="scanner-corner top-left"></div>
+                    <div class="scanner-corner top-right"></div>
+                    <div class="scanner-area" id="qr-reader">
+                        <!-- Scanner will be initialized here -->
+                    </div>
+                    <div class="scanner-corner bottom-left"></div>
+                    <div class="scanner-corner bottom-right"></div>
+                </div>
+
+                <div class="scanner-status" id="scannerStatus">
+                    <i class="fas fa-video"></i>
+                    <p>Scanner prêt</p>
+                </div>
+            </div>
+
+            <!-- Torch Button -->
+            <div class="torch-control">
+                <button class="torch-btn" id="torchBtn" onclick="toggleTorch()">
+                    <i class="far fa-lightbulb"></i>
+                    <span>Torche</span>
+                </button>
+            </div>
+            
+            <!-- Test Button -->
+            <div style="text-align: center; margin-top: 20px;">
+                <button onclick="testManualScan()" style="background: #9370DB; color: white; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; font-size: 14px;">
+                    <i class="fas fa-bolt"></i> Test Rapide (0555084758)
+                </button>
+            </div>
+        </section>
+
+        <!-- Result Section -->
+        <section class="result-section" id="resultSection" style="display: none;">
+            <div class="result-header">
+                <h2><i class="fas fa-user-check"></i> Résultat du scan</h2>
+                <button class="close-result" onclick="closeResult()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <div class="result-content" id="resultContent">
+                <!-- Results will be loaded here -->
+            </div>
+        </section>
+
+        <!-- History Section -->
+        <section class="history-section" id="historySection" style="display: none;">
+            <div class="history-header">
+                <h2><i class="fas fa-history"></i> Historique des scans</h2>
+                <button class="close-history" onclick="toggleHistory()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <div class="history-filters">
+                <button class="filter-btn active" onclick="filterHistory('all')">Tous</button>
+                <button class="filter-btn" onclick="filterHistory('validated')">Validés</button>
+                <button class="filter-btn" onclick="filterHistory('rejected')">Refusés</button>
+            </div>
+
+            <div class="history-list" id="historyList">
+                <!-- History will be loaded here -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="qr-footer">
+        <div class="footer-stats">
+            <div class="stat-item">
+                <div class="stat-value" id="totalScans">0</div>
+                <div class="stat-label">Total</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="validatedScans">0</div>
+                <div class="stat-label">Validés</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="rejectedScans">0</div>
+                <div class="stat-label">Refusés</div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Debug Panel -->
+    <div id="debugPanel" style="position: fixed; bottom: 10px; right: 10px; background: rgba(0,0,0,0.9); color: #0f0; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 12px; z-index: 10000; display: none; max-width: 300px; max-height: 200px; overflow: auto;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
+            <strong>DEBUG PANEL</strong>
+            <button onclick="toggleDebug()" style="background: none; border: none; color: #fff; cursor: pointer; padding: 0 5px;">X</button>
+        </div>
+        <div id="debugContent" style="font-size: 11px;"></div>
+    </div>
+
+    <script src="scan-qr.js"></script>
+</body>
+</html>

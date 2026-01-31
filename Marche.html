@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FLEX - Marché</title>
+    <link rel="stylesheet" href="marche.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    
+    <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+<script>
+  window.OneSignalDeferred = window.OneSignalDeferred || [];
+  OneSignalDeferred.push(async function(OneSignal) {
+    await OneSignal.init({
+      appId: "2e89b080-11c8-4e0c-b4cd-75a28602fa03",
+      safari_web_id: "web.onesignal.auto.3cbb98e8-d926-4cfe-89ae-1bc86ff7cf70",
+      notifyButton: {
+        enable: true,
+      },
+      allowLocalhostAsSecureOrigin: true,
+      promptOptions: {
+        slidedown: {
+          prompts: [
+            {
+              type: "push",
+              autoPrompt: true,
+              text: {
+                actionMessage: "Recevez des notifications importantes de FLEX !",
+                acceptButton: "Autoriser",
+                cancelButton: "Plus tard",
+                title: "Notifications FLEX"
+              }
+            }
+          ]
+        }
+      }
+    });
+    
+    console.log('✅ OneSignal initialisé');
+  });
+</script>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="logo" onclick="navigateTo('flex.html')">
+                <span class="logo-f">F</span>
+                <span class="logo-lex">LEX</span>
+            </div>
+            <div class="header-right">
+                <div class="amount" id="userBalance">0 F</div>
+                <div class="wallet-icon" onclick="navigateTo('Carte.html')">
+                    <i class="fas fa-wallet"></i>
+                </div>
+            </div>
+        </header>
+
+        <!-- Section Annonce -->
+        <section class="announcement">
+            <h2>Plus besoin de vous déplacer pour vos achats</h2>
+            <p>FLEX s'occupe de tout. Pour Noël, la livraison est offerte pour votre première commande !</p>
+        </section>
+
+        <!-- Section Catégories -->
+        <section class="categories-section">
+            <div class="categories-container">
+                <div class="category-card" onclick="navigateToCategory('cuisine')">
+                    <div class="category-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <div class="category-name">CUISINE</div>
+                </div>
+                <div class="category-card" onclick="navigateToCategory('patisserie')">
+                    <div class="category-icon">
+                        <i class="fas fa-birthday-cake"></i>
+                    </div>
+                    <div class="category-name">PÂTISSERIE</div>
+                </div>
+                <div class="category-card" onclick="navigateToCategory('restaurant')">
+                    <div class="category-icon">
+                        <i class="fas fa-utensil-spoon"></i>
+                    </div>
+                    <div class="category-name">RESTAURANT</div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+
+    <script>
+        // Configuration Firebase
+        const firebaseConfig = {
+            apiKey: "AIzaSyDwaX8mT0dze3AWY15mQMfbcuAolzCCvvI",
+            authDomain: "flex-421be.firebaseapp.com",
+            projectId: "flex-421be",
+            storageBucket: "flex-421be.firebasestorage.app",
+            messagingSenderId: "836521847175",
+            appId: "1:836521847175:web:e85e459dde8c58975b8b22",
+            measurementId: "G-WMVHCZ6Z7N"
+        };
+
+        // Initialiser Firebase
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+    </script>
+
+    <script src="marche.js"></script>
+</body>
+</html>

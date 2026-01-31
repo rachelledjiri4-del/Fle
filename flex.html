@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="fr-CI">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    
+    <!-- FAVICON -->
+    <link rel="apple-touch-icon" sizes="180x180" href="/FlexLogo.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/FlexLogo.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/FlexLogo.png">
+    <link rel="shortcut icon" href="/FlexLogo.png" type="image/png">
+    
+    <!-- SEO -->
+    <title>FLEX CI - Application de Courses, Livraison & Actualités à Bouaké</title>
+    <meta name="description" content="FLEX CI : Commandez une moto-taxi, faites vos courses au marché, suivez les actualités. Téléchargez l'app FLEX !">
+    
+    <!-- STYLES & FONTS -->
+    <link rel="stylesheet" href="flex.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- PRÉCHARGEMENT DES ICÔNES CRITIQUES -->
+    <link rel="preload" as="image" href="taxi.png">
+    <link rel="preload" as="image" href="moto.png">
+    <link rel="preload" as="image" href="billet.png">
+    <link rel="preload" as="image" href="emploie.png">
+    <link rel="preload" as="image" href="marche.png">
+    <link rel="preload" as="image" href="bus.png">
+    <link rel="preload" as="image" href="publicite.png">
+    
+    <!-- STYLE ANIMATION FLUIDE -->
+    <style>
+        /* ANIMATION FLUIDE D'APPARITION */
+        .content-appear {
+            animation: smoothAppear 0.3s ease-out;
+        }
+        
+        @keyframes smoothAppear {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* OPTIMISATIONS DE PERFORMANCE */
+        * {
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        body {
+            opacity: 1 !important;
+            visibility: visible !important;
+            transition: none !important;
+        }
+        
+        /* LOADING OVERLAY - VERSION SIMPLIFIÉE */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+        
+        .loading-overlay.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+        
+        .loading-moto {
+            font-size: 80px;
+            color: #FF6B35;
+            animation: motoSpin 1s linear infinite;
+        }
+        
+        @keyframes motoSpin {
+            0% { transform: rotate(0deg); }
+            20% { transform: rotate(72deg); }
+            40% { transform: rotate(144deg); }
+            60% { transform: rotate(216deg); }
+            80% { transform: rotate(288deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- LOADING OVERLAY -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-moto">
+            <i class="fas fa-motorcycle"></i>
+        </div>
+    </div>
+
+    <div class="container content-appear">
+        <!-- Header -->
+        <header>
+            <div class="logo" onclick="window.location.reload()">
+                <span class="logo-f">F</span>
+                <span class="logo-lex">LEX</span>
+            </div>
+            <div class="header-right">
+                <button class="download-btn" id="downloadBtn" title="Installer l'application">
+                    <i class="fas fa-download"></i>
+                </button>
+                <div class="amount">
+                    <i class="fas fa-ticket-alt"></i>
+                    <span id="balanceAmount">0</span> F
+                </div>
+                <div class="menu-icon">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </header>
+
+        <!-- Bannières Carousel -->
+        <section class="brands-carousel-section">
+            <div class="carousel-container">
+                <div class="carousel-slider" id="brandsCarousel">
+                    <!-- Bannière par défaut (chargée immédiatement) -->
+                    <div class="carousel-slide default-slide">
+                        <div class="brand-logo">F</div>
+                        <div class="brand-content">
+                            <h3 class="brand-title">FLEX BKE</h3>
+                            <p class="brand-description">Votre application tout-en-un à Bouaké</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-indicators" id="carouselIndicators">
+                    <div class="indicator active"></div>
+                </div>
+                <button class="carousel-nav prev" id="prevBtn">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="carousel-nav next" id="nextBtn">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- Services Flex -->
+        <section class="services-section">
+            <div class="section-title">Services Flex - Bouaké</div>
+            
+            <div class="services-grid">
+                <!-- Offre d'emploi -->
+                <div class="service-card" id="jobsBtn">
+                    <span class="badge soon">À venir</span>
+                    <div class="service-icon">
+                        <img src="emploie.png" alt="Offre d'emploi" loading="eager">
+                    </div>
+                    <p>Offre d'emploi</p>
+                </div>
+                
+                <!-- Livraison -->
+                <div class="service-card" id="deliveryBtn">
+                    <div class="service-icon">
+                        <img src="moto.png" alt="Livraison" loading="eager">
+                    </div>
+                    <p>Livraison</p>
+                </div>
+                
+                <!-- Courses -->
+                <div class="service-card" id="coursesBtn">
+                    <div class="service-icon">
+                        <img src="taxi.png" alt="Courses" loading="eager">
+                    </div>
+                    <p>Courses</p>
+                </div>
+                
+                <!-- Boutique de ticket -->
+                <div class="service-card" id="ticketsBtn">
+                    <span class="badge new">Nouveau</span>
+                    <div class="service-icon">
+                        <img src="billet.png" alt="Boutique de ticket" loading="eager">
+                    </div>
+                    <p>Boutique de ticket événementielle</p>
+                </div>
+            </div>
+            
+            <!-- Section des 3 boutons avec défilement horizontal -->
+            <div class="scroll-section">
+                <div class="scroll-container" id="scrollContainer">
+                    <!-- Marché -->
+                    <div class="service-card scroll-card" id="marketBtn">
+                        <div class="service-icon">
+                            <img src="marche.png" alt="Marché" loading="eager">
+                        </div>
+                        <p>Marché</p>
+                    </div>
+                    
+                    <!-- Sotra -->
+                    <div class="service-card scroll-card" id="sotraBtn">
+                        <div class="service-icon">
+                            <img src="bus.png" alt="Sotra" loading="eager">
+                        </div>
+                        <p>Sotra</p>
+                    </div>
+                    
+                    <!-- Publicité -->
+                    <div class="service-card scroll-card" id="advertisingBtn">
+                        <div class="service-icon">
+                            <img src="publicite.png" alt="Publicité" loading="eager">
+                        </div>
+                        <p>Publicité</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Destination -->
+        <section class="destination-section">
+            <div class="section-title">Destination Flex BKE</div>
+            <div class="destination-btn" id="destinationBtn">
+                <span>Où voulez-vous aller ?</span>
+                <i class="fas fa-arrow-right"></i>
+            </div>
+        </section>
+
+        <!-- Recherche -->
+        <section class="search-section">
+            <div class="section-title">Rechercher sur Flex</div>
+            <div class="search-container">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Rechercher des services à Bouaké" id="searchInput">
+            </div>
+        </section>
+
+        <!-- ====== NOUVELLE SECTION HISTORIQUE ====== -->
+        <section class="history-section">
+            <div class="section-title">
+                <i class="fas fa-history"></i>
+                Historique
+            </div>
+            <div class="history-empty">
+                <i class="fas fa-clipboard-list"></i>
+                <h4>Aucune course</h4>
+                <p>Votre historique de courses apparaîtra ici</p>
+            </div>
+        </section>
+
+        <!-- ====== SECTION KEYWORDS (CACHÉE POUR SEO) ====== -->
+        <div class="seo-keywords">
+            Flex BKE, Flex Bouaké, Flex Côte d'Ivoire, Flex app, Flex application, application Flex Bouaké, 
+            moto taxi Bouaké, livraison Bouaké, marché en ligne Bouaké, actualités Côte d'Ivoire, 
+            courses moto Bouaké, application de transport Bouaké, service de livraison Bouaké, 
+            application multiservices Côte d'Ivoire, Flex BKE télécharger, Flex application mobile,
+            FLEX CI, FLEX Côte d'Ivoire, application FLEX, FLEX app, FLEX Bouaké
+        </div>
+    </div>
+
+    <!-- Menu latéral -->
+    <div class="side-menu" id="sideMenu">
+        <div class="menu-header">
+            <div class="profile-section">
+                <div class="profile-image-container">
+                    <div class="profile-image" id="profileImage">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="add-photo-btn" id="addPhotoBtn">
+                        <i class="fas fa-plus"></i>
+                    </div>
+                </div>
+                <div class="user-info">
+                    <h3 id="userName">Connectez-vous</h3>
+                    <p id="userPhone">Pour voir vos informations</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="menu-content">
+            <div class="menu-items">
+                <div class="menu-item" data-page="Carte.html">
+                    <i class="fas fa-wallet"></i>
+                    <span>Portefeuille</span>
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+                
+                <div class="menu-item" id="aboutUsBtn">
+                    <i class="fas fa-info-circle"></i>
+                    <span>À propos de nous</span>
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+                
+                <div class="menu-item" data-page="Aide.html">
+                    <i class="fas fa-question-circle"></i>
+                    <span>Aide et Support</span>
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+                
+                <div class="menu-item" id="contactBtn">
+                    <i class="fas fa-phone"></i>
+                    <span>Nous contacter</span>
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+                
+                <div class="menu-item" data-page="Confidentialite.html">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Politique de confidentialité</span>
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+                
+                <!-- Historique des courses -->
+                <div class="menu-item" data-page="historique-courses.html">
+                    <i class="fas fa-history"></i>
+                    <span>Historique des courses</span>
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </div>
+            
+            <div class="logout-section">
+                <button class="logout-btn" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    Se déconnecter
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Overlay pour fermer le menu -->
+    <div class="menu-overlay" id="menuOverlay"></div>
+
+    <!-- Modal "À propos de nous" -->
+    <div class="modal-overlay" id="aboutModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>À propos de FLEX CI</h3>
+                <button class="close-modal" id="closeAboutModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="about-content">
+                    <div class="about-section">
+                        <h4><i class="fas fa-rocket"></i> FLEX CI : Votre application multiservices en Côte d'Ivoire</h4>
+                        <p>
+                            FLEX CI est l'application innovante qui simplifie votre vie à <strong>Bouaké</strong> et dans toute la <strong>Côte d'Ivoire</strong>. 
+                            Commandez un transport en moto, faites vos courses au marché sans vous déplacer, suivez l'actualité locale 
+                            et bénéficiez de livraisons rapides. <strong>FLEX CI</strong> : tout ce dont vous avez besoin dans une seule <strong>application FLEX</strong>.
+                        </p>
+                        <div class="about-badges">
+                            <span class="about-badge">📱 FLEX CI</span>
+                            <span class="about-badge">🏍️ Courses Moto</span>
+                            <span class="about-badge">🛒 Marché en ligne</span>
+                            <span class="about-badge">📰 Actualités CI</span>
+                            <span class="about-badge">🚚 Livraison Rapide</span>
+                            <span class="about-badge">📍 Bouaké</span>
+                        </div>
+                    </div>
+                    
+                    <div class="about-section">
+                        <h4><i class="fas fa-map-marked-alt"></i> FLEX DISPONIBLE EN CÔTE D'IVOIRE</h4>
+                        <p>
+                            L'<strong>application FLEX CI</strong> est particulièrement populaire à <strong>Bouaké</strong>, 
+                            mais nos services sont disponibles dans toutes les villes de <strong>Côte d'Ivoire</strong>.
+                            Téléchargez l'<strong>application FLEX</strong> pour profiter de courses moto, livraisons, 
+                            marché en ligne et actualités locales.
+                        </p>
+                        
+                        <div class="cities-list">
+                            <h5>FLEX est présent dans :</h5>
+                            <ul>
+                                <li><strong>Bouaké</strong> - Notre ville principale d'opération</li>
+                                <li><strong>Abidjan</strong> - Capitale économique</li>
+                                <li><strong>Yamoussoukro</strong> - Capitale politique</li>
+                                <li><strong>San Pedro</strong> - Port principal</li>
+                                <li><strong>Korhogo</strong> - Nord de la Côte d'Ivoire</li>
+                                <li>Et toutes les villes ivoiriennes</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="about-section download-section">
+                        <h4><i class="fas fa-mobile-alt"></i> Téléchargez FLEX CI</h4>
+                        <p class="download-cta">
+                            <strong>📱 Téléchargez l'application FLEX CI dès maintenant !</strong><br>
+                            Disponible sur iOS et Android pour toute la Côte d'Ivoire.
+                        </p>
+                        <div class="modal-app-buttons">
+                            <button class="modal-app-store-btn" onclick="showIOSInstructions()">
+                                <i class="fab fa-apple"></i> App Store
+                            </button>
+                            <button class="modal-play-store-btn" onclick="showAndroidInstructions()">
+                                <i class="fab fa-google-play"></i> Google Play
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="about-section contact-section">
+                        <h4><i class="fas fa-headset"></i> Contactez-nous</h4>
+                        <p>
+                            <strong>Email :</strong> contact@flex-ci.ci<br>
+                            <strong>Téléphone :</strong> +225 05 55 08 47 58<br>
+                            <strong>Adresse :</strong> Bouaké, Côte d'Ivoire
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+
+    <!-- SCRIPTS -->
+    <script src="flex.js"></script>
+</body>
+</html>

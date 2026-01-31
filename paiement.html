@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FLEX - Paiement</title>
+    <link rel="stylesheet" href="paiement.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    
+    <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+<script>
+  window.OneSignalDeferred = window.OneSignalDeferred || [];
+  OneSignalDeferred.push(async function(OneSignal) {
+    await OneSignal.init({
+      appId: "2e89b080-11c8-4e0c-b4cd-75a28602fa03",
+      safari_web_id: "web.onesignal.auto.3cbb98e8-d926-4cfe-89ae-1bc86ff7cf70",
+      notifyButton: {
+        enable: true,
+      },
+      allowLocalhostAsSecureOrigin: true,
+      promptOptions: {
+        slidedown: {
+          prompts: [
+            {
+              type: "push",
+              autoPrompt: true,
+              text: {
+                actionMessage: "Recevez des notifications importantes de FLEX !",
+                acceptButton: "Autoriser",
+                cancelButton: "Plus tard",
+                title: "Notifications FLEX"
+              }
+            }
+          ]
+        }
+      }
+    });
+    
+    console.log('✅ OneSignal initialisé');
+  });
+</script>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="logo" onclick="navigateTo('flex.html')">
+                <span class="logo-f">F</span>
+                <span class="logo-lex">LEX</span>
+            </div>
+            <div class="header-right">
+                <div class="amount" id="userBalance">0 F</div>
+                <div class="wallet-icon" onclick="navigateTo('Carte.html')">
+                    <i class="fas fa-wallet"></i>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="shop-nav">
+            <button class="back-btn" onclick="navigateTo('checkout.html')">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <div class="page-title">Mode de Paiement</div>
+            <div style="width: 44px;"></div>
+        </nav>
+
+        <!-- Options de paiement -->
+        <section class="payment-section">
+            <h3>Choisissez votre mode de paiement</h3>
+            
+            <div class="payment-options">
+                <div class="payment-option" onclick="selectPayment('wave')">
+                    <div class="payment-icon">
+                        <img src="https://play-lh.googleusercontent.com/B2sfLVgRWgV_bk5rtF51w6AieJWXc0qWbyWoaA8pMNp-is41AmvhJYVr95Dq9hT97Es" alt="Wave">
+                    </div>
+                    <span>Wave</span>
+                </div>
+                
+                <div class="payment-option" onclick="selectPayment('mtn')">
+                    <div class="payment-icon">
+                        <img src="https://sportpari.cm/upload/iblock/390/Pic-19-7-4.jpg" alt="MTN Money">
+                    </div>
+                    <span>MTN Money</span>
+                </div>
+                
+                <div class="payment-option" onclick="selectPayment('orange')">
+                    <div class="payment-icon">
+                        <img src="https://play-lh.googleusercontent.com/Cb5IiyzqRCzXaC4NPpEfGa2EgA2ImvtrqUXUcPGpg7E__5iugp0XFkzhBjwkNLpAfYFp" alt="Orange Money">
+                    </div>
+                    <span>Orange Money</span>
+                </div>
+                
+                <div class="payment-option" onclick="selectPayment('flex')">
+                    <div class="payment-icon flex">
+                        <i class="fas fa-wallet"></i>
+                    </div>
+                    <span>FLEX Wallet</span>
+                </div>
+                
+                <div class="payment-option" onclick="selectPayment('livraison')">
+                    <div class="payment-icon livraison">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <span>Payer à la livraison</span>
+                </div>
+            </div>
+
+            <!-- Section numéro mobile money -->
+            <div class="mobile-money-section" id="mobileMoneySection" style="display: none;">
+                <div class="phone-input-group">
+                    <div class="phone-prefix">+225</div>
+                    <input type="tel" id="phoneNumber" placeholder="Entrez votre numéro" maxlength="10">
+                    <button class="validate-btn" id="validateBtn" onclick="validatePhoneNumber()">
+                        Valider
+                    </button>
+                </div>
+                <div class="validation-status" id="validationStatus"></div>
+            </div>
+
+            <!-- Section solde insuffisant pour FLEX -->
+            <div class="insufficient-balance" id="insufficientBalance" style="display: none;">
+                <i class="fas fa-exclamation-triangle"></i>
+                <p>Solde insuffisant pour payer avec FLEX Wallet</p>
+            </div>
+
+            <button class="complete-payment-btn" id="completePaymentBtn" onclick="completePayment()" style="display: none;">
+                <i class="fas fa-check-circle"></i>
+                Terminer l'achat
+            </button>
+        </section>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+
+    <script>
+        // Configuration Firebase
+        const firebaseConfig = {
+            apiKey: "AIzaSyDwaX8mT0dze3AWY15mQMfbcuAolzCCvvI",
+            authDomain: "flex-421be.firebaseapp.com",
+            projectId: "flex-421be",
+            storageBucket: "flex-421be.firebasestorage.app",
+            messagingSenderId: "836521847175",
+            appId: "1:836521847175:web:e85e459dde8c58975b8b22",
+            measurementId: "G-WMVHCZ6Z7N"
+        };
+
+        // Initialiser Firebase
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+    </script>
+
+    <script src="paiement.js"></script>
+</body>
+</html>

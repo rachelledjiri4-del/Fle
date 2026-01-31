@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FLEX - Détails de la publication</title>
+    <link rel="stylesheet" href="publicite-detail.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Styles temporaires pour le chargement */
+        body {
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            background: #f5f5f5;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        .details-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 0;
+            background: white;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .back-btn {
+            background: none;
+            border: none;
+            font-size: 20px;
+            color: #333;
+            cursor: pointer;
+            padding: 10px;
+            border-radius: 50%;
+            transition: background 0.2s;
+        }
+        
+        .back-btn:hover {
+            background: #f0f0f0;
+        }
+        
+        .header-title {
+            font-weight: 600;
+            font-size: 18px;
+            color: #333;
+        }
+        
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .profile-circle {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #2E8B57, #3CB371);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        
+        /* Ajouter un peu d'espace pour le contenu */
+        #publicationContent {
+            padding-bottom: 50px;
+        }
+    </style>
+</head>
+<body>
+    
+    <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+<script>
+  window.OneSignalDeferred = window.OneSignalDeferred || [];
+  OneSignalDeferred.push(async function(OneSignal) {
+    await OneSignal.init({
+      appId: "2e89b080-11c8-4e0c-b4cd-75a28602fa03",
+      safari_web_id: "web.onesignal.auto.3cbb98e8-d926-4cfe-89ae-1bc86ff7cf70",
+      notifyButton: {
+        enable: true,
+      },
+      allowLocalhostAsSecureOrigin: true,
+      promptOptions: {
+        slidedown: {
+          prompts: [
+            {
+              type: "push",
+              autoPrompt: true,
+              text: {
+                actionMessage: "Recevez des notifications importantes de FLEX !",
+                acceptButton: "Autoriser",
+                cancelButton: "Plus tard",
+                title: "Notifications FLEX"
+              }
+            }
+          ]
+        }
+      }
+    });
+    
+    console.log('✅ OneSignal initialisé');
+  });
+</script>
+    <div class="container">
+        <!-- Header avec bouton retour -->
+        <header class="details-header">
+            <button class="back-btn" id="backBtn">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <div class="header-title">Détails de la publication</div>
+            <div class="header-right">
+                <div class="profile-circle" id="profileCircle">
+                    F
+                </div>
+            </div>
+        </header>
+
+        <!-- Contenu sera chargé dynamiquement ici -->
+        <div id="publicationContent">
+            <!-- Le contenu sera chargé par JavaScript -->
+        </div>
+    </div>
+
+    <!-- Script principal -->
+    <script src="publicite-detail.js"></script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FLEX - Produit</title>
+    <link rel="stylesheet" href="produit.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    
+    <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+<script>
+  window.OneSignalDeferred = window.OneSignalDeferred || [];
+  OneSignalDeferred.push(async function(OneSignal) {
+    await OneSignal.init({
+      appId: "2e89b080-11c8-4e0c-b4cd-75a28602fa03",
+      safari_web_id: "web.onesignal.auto.3cbb98e8-d926-4cfe-89ae-1bc86ff7cf70",
+      notifyButton: {
+        enable: true,
+      },
+      allowLocalhostAsSecureOrigin: true,
+      promptOptions: {
+        slidedown: {
+          prompts: [
+            {
+              type: "push",
+              autoPrompt: true,
+              text: {
+                actionMessage: "Recevez des notifications importantes de FLEX !",
+                acceptButton: "Autoriser",
+                cancelButton: "Plus tard",
+                title: "Notifications FLEX"
+              }
+            }
+          ]
+        }
+      }
+    });
+    
+    console.log('✅ OneSignal initialisé');
+  });
+</script>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="logo" onclick="navigateTo('flex.html')">
+                <span class="logo-f">F</span>
+                <span class="logo-lex">LEX</span>
+            </div>
+            <div class="header-right">
+                <div class="amount" id="userBalance">0 F</div>
+                <div class="cart-icon" onclick="navigateTo('panier.html')">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="shop-nav">
+            <button class="back-btn" onclick="navigateTo('vitrine.html')">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <div class="product-title" id="productTitle">Produit</div>
+            <div style="width: 44px;"></div> <!-- Espace vide pour l'alignement -->
+        </nav>
+
+        <!-- Détails du produit -->
+        <section class="product-detail-section">
+            <div class="product-detail-image" id="productImage"></div>
+            
+            <div class="product-detail-info">
+                <h2 id="productName">Nom du produit</h2>
+                <div class="product-detail-meta">
+                    <span id="productDetails">Détails</span>
+                    <span class="product-detail-price" id="productPrice">0 F</span>
+                </div>
+                
+                <div class="product-description">
+                    <h3>Description</h3>
+                    <p id="productDescription">Description du produit...</p>
+                </div>
+                
+                <div class="quantity-selector">
+                    <label>Quantité:</label>
+                    <div class="quantity-controls">
+                        <button class="quantity-btn" onclick="changeQuantity(-1)">-</button>
+                        <span class="quantity-value" id="quantityValue">1</span>
+                        <button class="quantity-btn" onclick="changeQuantity(1)">+</button>
+                    </div>
+                </div>
+                
+                <button class="order-btn" onclick="addToCart()">
+                    <i class="fas fa-shopping-cart"></i>
+                    Commander
+                </button>
+            </div>
+        </section>
+    </div>
+
+    <script src="produit.js"></script>
+</body>
+</html>

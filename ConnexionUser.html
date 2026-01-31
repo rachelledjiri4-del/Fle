@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FLEX - Connexion Simplifiée</title>
+    <link rel="stylesheet" href="ConnexionUser.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Solution anti-blocage Netlify -->
+    <script>
+        if (window.performance && window.performance.navigation.type === 2) {
+            window.location.reload();
+        }
+        
+        window.addEventListener('pageshow', function(event) {
+            if (event.persisted) {
+                window.location.reload();
+            }
+        });
+    </script>
+
+    <!-- Splash Screen -->
+    <div class="splash-screen" id="splashScreen">
+        <div class="splash-content">
+            <div class="spinner"></div>
+        </div>
+    </div>
+
+    <!-- Partie 1 : Écran principal de connexion SIMPLIFIÉ -->
+    <div class="container screen" id="screen1">
+        <!-- Logo Flex -->
+        <div class="logo">
+            <img src="https://emofly.b-cdn.net/hbd_exvhac6ayb3ZKT/width:2048/plain/https://storage.googleapis.com/takeapp/media/cmky3506c000304l4057fgsvc.png" alt="Flex">
+            <span>Flex Côte d'Ivoire</span>
+        </div>
+
+        <!-- Message de bienvenue -->
+        <h1>Bienvenue</h1>
+        <p>Connectez-vous pour profiter de nos services</p>
+
+        <!-- Formulaire simplifié sans mot de passe -->
+        <div class="form-row">
+            <!-- Champ numéro avec NOUVELLE flèche -->
+            <div class="input-box">
+                <input type="tel" id="phoneNumberSimple" placeholder="Votre numéro mobile">
+                <button class="arrow-btn" id="loginArrowBtn">
+                    <!-- NOUVELLE ICÔNE DE FLÈCHE -->
+                    <img src="https://img.icons8.com/ios-filled/50/ffffff/right.png">
+                </button>
+            </div>
+
+            <!-- Bouton téléchargement avec NOUVELLE ICÔNE -->
+            <button class="download-btn" id="downloadBtn">
+                <!-- NOUVELLE ICÔNE DE TÉLÉCHARGEMENT -->
+                <img src="https://img.icons8.com/ios-filled/50/ffffff/download.png">
+            </button>
+        </div>
+
+        <!-- Lien Inscrivez-vous -->
+        <div class="footer">
+            <span>Pas encore de compte ?</span>
+            <button class="btn-link" id="registerBtn">
+                Inscrivez-vous
+            </button>
+        </div>
+        
+        <!-- Bouton Installation PWA -->
+        <div class="pwa-install-section" style="margin-top: 40px;">
+            <button class="pwa-install-btn" id="pwaInstallBtn">
+                <i class="fas fa-plus-circle"></i>
+                Ajouter à l'écran d'accueil
+            </button>
+        </div>
+    </div>
+
+    <!-- Message de statut -->
+    <div class="status-message" id="statusMessage"></div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+
+    <!-- Scripts -->
+    <script src="ConnexionUser.js"></script>
+</body>
+</html>

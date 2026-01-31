@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FLEX - Publicité</title>
+    <link rel="stylesheet" href="publicite.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Police élégante -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- AJOUT: MailJS -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+</head>
+<body>
+    
+    <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+<script>
+  window.OneSignalDeferred = window.OneSignalDeferred || [];
+  OneSignalDeferred.push(async function(OneSignal) {
+    await OneSignal.init({
+      appId: "2e89b080-11c8-4e0c-b4cd-75a28602fa03",
+      safari_web_id: "web.onesignal.auto.3cbb98e8-d926-4cfe-89ae-1bc86ff7cf70",
+      notifyButton: {
+        enable: true,
+      },
+      allowLocalhostAsSecureOrigin: true,
+      promptOptions: {
+        slidedown: {
+          prompts: [
+            {
+              type: "push",
+              autoPrompt: true,
+              text: {
+                actionMessage: "Recevez des notifications importantes de FLEX !",
+                acceptButton: "Autoriser",
+                cancelButton: "Plus tard",
+                title: "Notifications FLEX"
+              }
+            }
+          ]
+        }
+      }
+    });
+    
+    console.log('✅ OneSignal initialisé');
+  });
+</script>
+    <div class="container">
+        <!-- Header -->
+        <header class="advertising-header">
+            <div class="logo" onclick="navigateTo('flex.html')">
+                <span class="logo-f">F</span>
+                <span class="logo-lex">LEX</span>
+            </div>
+            <div class="header-right">
+                <div class="amount" id="balanceAmount">0 F</div>
+                <div class="profile-circle" id="profileCircle">
+                    <!-- Photo ou initiale sera ajoutée dynamiquement -->
+                </div>
+            </div>
+        </header>
+
+        <!-- Bannières des marques (carousel) -->
+        <section class="brands-carousel-section">
+            <div class="carousel-container">
+                <div class="carousel-slider" id="brandsCarousel">
+                    <!-- Les bannières seront générées dynamiquement -->
+                </div>
+                <div class="carousel-indicators" id="carouselIndicators">
+                    <!-- Les indicateurs seront générés dynamiquement -->
+                </div>
+                <button class="carousel-nav prev" id="prevBtn">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="carousel-nav next" id="nextBtn">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- Section de filtres -->
+        <section class="filters-section">
+            <div class="section-title">Catégories</div>
+            <div class="filters-container">
+                <button class="filter-btn active" data-filter="all">
+                    <i class="fas fa-globe"></i>
+                    <span>Tout</span>
+                </button>
+                <button class="filter-btn" data-filter="top">
+                    <i class="fas fa-crown"></i>
+                    <span>Top Spécial</span>
+                </button>
+                <button class="filter-btn" data-filter="event">
+                    <i class="fas fa-calendar-star"></i>
+                    <span>Événement</span>
+                </button>
+                <button class="filter-btn" data-filter="immobilier">
+                    <i class="fas fa-building"></i>
+                    <span>Immobilier</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Publications -->
+        <section class="publications-section">
+            <div class="section-title">Top Spécial</div>
+            <div class="publications-container" id="publicationsContainer">
+                <!-- Une seule publication FLEX -->
+                <div class="publication-card" id="flexPublication">
+                    <div class="publication-header">
+                        <div class="publication-avatar">
+                            F
+                        </div>
+                        <div class="publication-info">
+                            <div class="publication-author">
+                                FLEX
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="publication-meta">
+                                <span class="publication-time">Aujourd'hui</span>
+                                <span class="publication-category">Top Spécial</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="publication-content">
+                        <!-- Image de fond avec texte élégant -->
+                        <div class="publication-preview">
+                            <div class="preview-overlay"></div>
+                            <div class="preview-content">
+                                <h3 class="preview-title">TOP 3</h3>
+                                <p class="preview-subtitle">des meilleurs restaurants</p>
+                                <p class="preview-location">d'Abidjan</p>
+                                <div class="preview-cta">
+                                    <span>Découvrir →</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <p class="publication-description">
+                            Notre équipe a testé et évalué les meilleurs établissements gastronomiques de la capitale.
+                        </p>
+                    </div>
+                    
+                    <div class="publication-stats">
+                        <div class="stat-item view-count">
+                            <i class="fas fa-eye"></i>
+                            <span id="viewsCount">1,254</span> vues
+                        </div>
+                        <button class="like-btn" id="likeBtn">
+                            <i class="far fa-heart"></i>
+                            <span id="likesCount">342</span> likes
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Menu latéral -->
+    <div class="side-menu" id="sideMenu">
+        <div class="menu-header">
+            <div class="profile-section">
+                <div class="profile-image-container">
+                    <div class="profile-image" id="profileImage">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="add-photo-btn" id="addPhotoBtn">
+                        <i class="fas fa-plus"></i>
+                    </div>
+                </div>
+                <div class="user-info">
+                    <h3 id="userName">Chargement...</h3>
+                    <p id="userPhone">Chargement...</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="menu-content">
+            <div class="menu-items">
+                <div class="menu-item" onclick="navigateTo('flex.html')">
+                    <i class="fas fa-home"></i>
+                    <span>Accueil</span>
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+                <div class="menu-item" onclick="navigateTo('Carte.html')">
+                    <i class="fas fa-wallet"></i>
+                    <span>Portefeuille</span>
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+                <div class="menu-item" onclick="navigateTo('Jobs.html')">
+                    <i class="fas fa-briefcase"></i>
+                    <span>Offres d'emplois</span>
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+                <div class="menu-item" onclick="navigateTo('Aide.html')">
+                    <i class="fas fa-question-circle"></i>
+                    <span>Aide et Support</span>
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+                <div class="menu-item" onclick="contactSupport()">
+                    <i class="fas fa-phone"></i>
+                    <span>Nous contacter</span>
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+                <div class="menu-item" onclick="navigateTo('Confidentialite.html')">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Politique de confidentialité</span>
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </div>
+            
+            <div class="logout-section">
+                <button class="logout-btn" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    Se déconnecter
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Overlay pour fermer le menu -->
+    <div class="menu-overlay" id="menuOverlay"></div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+
+    <script>
+        // Configuration Firebase
+        const firebaseConfig = {
+            apiKey: "AIzaSyDwaX8mT0dze3AWY15mQMfbcuAolzCCvvI",
+            authDomain: "flex-421be.firebaseapp.com",
+            projectId: "flex-421be",
+            storageBucket: "flex-421be.firebasestorage.app",
+            messagingSenderId: "836521847175",
+            appId: "1:836521847175:web:e85e459dde8c58975b8b22",
+            measurementId: "G-WMVHCZ6Z7N"
+        };
+
+        // Initialiser Firebase
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+        const auth = firebase.auth();
+    </script>
+
+    <script src="publicite.js"></script>
+</body>
+</html>

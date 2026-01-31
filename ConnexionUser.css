@@ -1,0 +1,408 @@
+/* =============================================
+   EXACT CSS DE FLEX CÔTE D'IVOIRE
+   ============================================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+  height: 100vh;
+  background:
+    linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0.98)),
+    url("https://storage.googleapis.com/takeapp/media/cmkciyp2p000104jvak82ac01.png");
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+}
+
+.container {
+  width: 90%;
+  max-width: 380px;
+  text-align: center;
+}
+
+/* LOGO */
+.logo {
+  display: flex;
+  align-items: center;       /* aligne verticalement texte et logo */
+  justify-content: center;   /* centre le tout */
+  gap: 0;                    /* pas d'espace automatique */
+  margin-bottom: 28px;
+}
+
+.logo img {
+  width: 88px;
+}
+
+.logo span {
+  font-size: 22px;
+  font-weight: 700;
+  margin-left: -6px;         /* rapproche le texte du logo */
+  line-height: 1;
+}
+
+/* TITRES */
+h1 {
+  font-size: 42px;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
+p {
+  font-size: 17px;
+  font-weight: 500;
+  opacity: 0.95;
+  margin-bottom: 35px;
+}
+
+/* INPUT + BOUTONS */
+.form-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.input-box {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  background: #000;
+  border: 2px solid #ff7900;
+  border-radius: 14px;
+  padding: 0 8px 0 16px;
+}
+
+.input-box input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 600;
+  padding: 16px 0;
+  caret-color: #ff7900; /* curseur orange */
+}
+
+.input-box input::placeholder {
+  color: #bbb;
+  font-weight: 500;
+}
+
+/* FLÈCHE DANS LE CHAMP */
+.arrow-btn {
+  width: 42px;
+  height: 42px;
+  background: #ff7900;
+  border: none;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.arrow-btn:hover {
+  background: #ff8c42;
+  transform: translateX(3px);
+}
+
+.arrow-btn img {
+  width: 18px;
+}
+
+/* BOUTON TÉLÉCHARGEMENT (EXTERNE) */
+.download-btn {
+  width: 54px;
+  height: 54px;
+  background: #ff7900;
+  border: none;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.download-btn:hover {
+  background: #ff8c42;
+  transform: translateY(-3px);
+}
+
+.download-btn img {
+  width: 24px;
+}
+
+/* FOOTER */
+.footer {
+  margin-top: 70px;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.footer span {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.btn-link {
+  background: transparent;
+  border: none;
+  color: #ff7900;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  font-size: 15px;
+  padding: 5px 10px;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+}
+
+.btn-link:hover {
+  color: #ff8c42;
+  transform: translateY(-2px);
+}
+
+/* =============================================
+   AJOUTS POUR LA CONNEXION SIMPLIFIÉE
+   ============================================= */
+
+/* PWA INSTALL SECTION */
+.pwa-install-section {
+  width: 100%;
+  max-width: 380px;
+  margin-top: 20px;
+}
+
+.pwa-install-btn {
+  width: 100%;
+  padding: 18px 24px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 14px;
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+}
+
+.pwa-install-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.5);
+  transform: translateY(-3px);
+}
+
+.pwa-install-btn i {
+  font-size: 18px;
+}
+
+/* SPLASH SCREEN */
+.splash-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  animation: fadeOut 0.5s ease-in-out 1s forwards;
+}
+
+.splash-content {
+  text-align: center;
+}
+
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #ff7900;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes fadeOut {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* ANIMATION FADE IN */
+.container {
+  opacity: 0;
+  animation: fadeIn 0.5s ease-in-out forwards;
+  animation-delay: 1s;
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+  }
+}
+
+/* MESSAGES DE STATUT */
+.status-message {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.8);
+  padding: 15px 25px;
+  border-radius: 14px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+  z-index: 1000;
+  font-weight: 500;
+  display: none;
+  backdrop-filter: blur(10px);
+  max-width: 90%;
+  text-align: center;
+  border-left: 4px solid transparent;
+}
+
+.status-message.success {
+  color: #4CAF50;
+  border-left-color: #4CAF50;
+  background: rgba(0, 0, 0, 0.9);
+}
+
+.status-message.error {
+  color: #ff4444;
+  border-left-color: #ff4444;
+  background: rgba(0, 0, 0, 0.9);
+}
+
+.status-message.info {
+  color: #ff7900;
+  border-left-color: #ff7900;
+  background: rgba(0, 0, 0, 0.9);
+}
+
+/* ANIMATIONS */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+.input-box.error {
+  border-color: #ff4444;
+  animation: shake 0.3s ease-in-out;
+}
+
+/* ANIMATION PULSE POUR PWA */
+@keyframes pulseInstall {
+  0% { transform: scale(1); box-shadow: 0 4px 15px rgba(255, 107, 53, 0.4); }
+  50% { transform: scale(1.03); box-shadow: 0 6px 20px rgba(255, 107, 53, 0.6); }
+  100% { transform: scale(1); box-shadow: 0 4px 15px rgba(255, 107, 53, 0.4); }
+}
+
+/* RESPONSIVE */
+@media (max-width: 480px) {
+  .container {
+    width: 95%;
+  }
+  
+  .logo img {
+    width: 80px;
+  }
+  
+  .logo span {
+    font-size: 20px;
+  }
+  
+  h1 {
+    font-size: 36px;
+  }
+  
+  p {
+    font-size: 16px;
+  }
+  
+  .input-box input {
+    font-size: 16px;
+    padding: 14px 0;
+  }
+  
+  .arrow-btn {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .arrow-btn img {
+    width: 16px;
+  }
+  
+  .download-btn {
+    width: 50px;
+    height: 50px;
+  }
+  
+  .download-btn img {
+    width: 22px;
+  }
+  
+  .form-row {
+    gap: 8px;
+  }
+  
+  .footer {
+    font-size: 14px;
+    flex-direction: column;
+    gap: 5px;
+    margin-top: 50px;
+  }
+  
+  .btn-link {
+    font-size: 14px;
+  }
+  
+  .pwa-install-btn {
+    padding: 16px 20px;
+    font-size: 15px;
+  }
+}
+
+@media (max-height: 700px) {
+  .logo {
+    margin-bottom: 20px;
+  }
+  
+  h1 {
+    font-size: 36px;
+    margin-bottom: 15px;
+  }
+  
+  p {
+    margin-bottom: 25px;
+  }
+  
+  .footer {
+    margin-top: 40px;
+  }
+}

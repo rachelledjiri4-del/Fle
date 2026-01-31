@@ -1,0 +1,389 @@
+:root {
+    --orange-primary: #FF6B35;
+    --orange-secondary: #FF8C42;
+    --orange-light: #FFA95E;
+    --orange-very-light: #FFF0E5;
+    --green-primary: #2E8B57;
+    --green-secondary: #3CB371;
+    --green-light: #7FBF7F;
+    --green-very-light: #F0FFF0;
+    --blue-primary: #4169E1;
+    --blue-secondary: #6495ED;
+    --blue-light: #87CEEB;
+    --blue-very-light: #F0F8FF;
+    --purple-primary: #8A2BE2;
+    --purple-secondary: #9370DB;
+    --purple-light: #BA55D3;
+    --purple-very-light: #F8F0FF;
+    --white: #ffffff;
+    --black: #1A1A1A;
+    --gray-light: #F8F9FA;
+    --gray-medium: #E9ECEF;
+    --gray-dark: #6C757D;
+    --shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    --shadow-hover: 0 4px 12px rgba(0, 0, 0, 0.12);
+    --border-radius: 12px;
+    --border-radius-sm: 8px;
+    --spacing-xs: 8px;
+    --spacing-sm: 16px;
+    --spacing-md: 20px;
+    --spacing-lg: 24px;
+    --spacing-xl: 32px;
+    --transition: all 0.2s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--white);
+    color: var(--black);
+    line-height: 1.6;
+    padding: var(--spacing-sm);
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 480px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+}
+
+/* Header */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--spacing-sm) 0;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    height: 44px;
+}
+
+.logo-f {
+    color: var(--black);
+    background: var(--green-very-light);
+    padding: 6px 8px 6px 12px;
+    border-radius: 10px 0 0 10px;
+    border: 2px solid var(--green-light);
+}
+
+.logo-lex {
+    color: var(--white);
+    background: linear-gradient(135deg, var(--orange-primary), var(--orange-secondary));
+    padding: 6px 12px 6px 8px;
+    border-radius: 0 10px 10px 0;
+    box-shadow: 0 2px 6px rgba(255, 107, 53, 0.3);
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+}
+
+.amount {
+    background: linear-gradient(135deg, var(--green-primary), var(--green-secondary));
+    color: var(--white);
+    padding: 8px 14px;
+    border-radius: var(--border-radius-sm);
+    font-weight: bold;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.amount:active {
+    transform: scale(0.98);
+}
+
+.wallet-icon {
+    font-size: 18px;
+    cursor: pointer;
+    background: var(--white);
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--border-radius-sm);
+    box-shadow: var(--shadow);
+    color: var(--green-primary);
+    border: 2px solid var(--green-light);
+    transition: var(--transition);
+}
+
+.wallet-icon:active {
+    transform: scale(0.95);
+}
+
+/* Section confirmation */
+.confirmation-section {
+    text-align: center;
+    background: var(--white);
+    border-radius: var(--border-radius);
+    padding: var(--spacing-xl);
+    box-shadow: var(--shadow);
+    border: 2px solid var(--green-light);
+}
+
+.confirmation-icon {
+    font-size: 80px;
+    color: var(--green-primary);
+    margin-bottom: var(--spacing-md);
+}
+
+.confirmation-section h1 {
+    font-size: 24px;
+    margin-bottom: var(--spacing-sm);
+    color: var(--black);
+}
+
+.confirmation-message {
+    font-size: 16px;
+    color: var(--gray-dark);
+    margin-bottom: var(--spacing-xl);
+    line-height: 1.5;
+}
+
+/* Détails de commande */
+.order-details {
+    background: var(--gray-light);
+    border-radius: var(--border-radius);
+    padding: var(--spacing-md);
+    margin: var(--spacing-lg) 0;
+    text-align: left;
+}
+
+.order-details h3 {
+    font-size: 16px;
+    margin-bottom: var(--spacing-sm);
+    color: var(--black);
+    text-align: center;
+}
+
+.order-items {
+    max-height: 150px;
+    overflow-y: auto;
+    margin-bottom: var(--spacing-md);
+}
+
+.order-item {
+    display: flex;
+    align-items: center;
+    padding: var(--spacing-xs) 0;
+    border-bottom: 1px solid var(--gray-medium);
+    gap: var(--spacing-sm);
+}
+
+.order-item:last-child {
+    border-bottom: none;
+}
+
+.order-item-image {
+    width: 30px;
+    height: 30px;
+    background-size: cover;
+    background-position: center;
+    border-radius: var(--border-radius-sm);
+    background-color: var(--gray-medium);
+}
+
+.order-item-info {
+    flex: 1;
+}
+
+.order-item-name {
+    font-size: 11px;
+    font-weight: 600;
+    margin-bottom: 2px;
+    color: var(--black);
+}
+
+.order-item-details {
+    font-size: 9px;
+    color: var(--gray-dark);
+}
+
+.order-item-price {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--green-primary);
+}
+
+.order-info {
+    background: var(--white);
+    border-radius: var(--border-radius-sm);
+    padding: var(--spacing-sm);
+}
+
+.info-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-xs);
+    font-size: 12px;
+}
+
+.info-line:last-child {
+    margin-bottom: 0;
+}
+
+.info-line span:first-child {
+    font-weight: 600;
+    color: var(--black);
+}
+
+.info-line span:last-child {
+    color: var(--gray-dark);
+}
+
+/* Slogan */
+.slogan {
+    background: var(--orange-very-light);
+    border: 2px solid var(--orange-light);
+    border-radius: var(--border-radius);
+    padding: var(--spacing-sm);
+    margin: var(--spacing-lg) 0;
+}
+
+.slogan p {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--orange-primary);
+    font-style: italic;
+}
+
+/* Actions */
+.confirmation-actions {
+    display: flex;
+    gap: var(--spacing-sm);
+    margin: var(--spacing-lg) 0;
+}
+
+.action-btn {
+    flex: 1;
+    background: var(--white);
+    border: 2px solid var(--green-light);
+    border-radius: var(--border-radius);
+    padding: var(--spacing-sm);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-xs);
+    color: var(--green-primary);
+}
+
+.action-btn:active {
+    transform: scale(0.98);
+}
+
+.download-btn:hover {
+    background: var(--blue-very-light);
+    border-color: var(--blue-light);
+}
+
+.print-btn:hover {
+    background: var(--purple-very-light);
+    border-color: var(--purple-light);
+}
+
+.home-btn {
+    width: 100%;
+    background: linear-gradient(135deg, var(--orange-primary), var(--orange-secondary));
+    color: var(--white);
+    border: none;
+    border-radius: var(--border-radius);
+    padding: var(--spacing-md);
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-sm);
+    box-shadow: var(--shadow);
+}
+
+.home-btn:active {
+    transform: scale(0.98);
+}
+
+
+/* Styles pour les statuts de commande */
+.order-status {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    display: inline-block;
+}
+
+.status-pending {
+    background: var(--orange-very-light);
+    color: var(--orange-primary);
+    border: 1px solid var(--orange-light);
+}
+
+.status-preparing {
+    background: var(--orange-very-light);
+    color: var(--orange-primary);
+    border: 1px solid var(--orange-light);
+    animation: pulse 2s infinite;
+}
+
+.status-confirmed {
+    background: var(--blue-very-light);
+    color: var(--blue-primary);
+    border: 1px solid var(--blue-light);
+}
+
+.status-delivered {
+    background: var(--green-very-light);
+    color: var(--green-primary);
+    border: 1px solid var(--green-light);
+}
+
+.status-cancelled {
+    background: var(--gray-light);
+    color: var(--gray-dark);
+    border: 1px solid var(--gray-medium);
+}
+
+/* Animation pour le statut "en cours" */
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(255, 107, 53, 0.4);
+    }
+    70% {
+        box-shadow: 0 0 0 6px rgba(255, 107, 53, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(255, 107, 53, 0);
+    }
+}
+
+/* Style pour la carte de commande quand elle est en cours */
+.order-card:has(.status-preparing) {
+    border-left: 4px solid var(--orange-primary);
+    background: linear-gradient(135deg, var(--white) 0%, var(--orange-very-light) 100%);
+}

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FLEX - Panier</title>
+    <link rel="stylesheet" href="panier.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    
+    <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+<script>
+  window.OneSignalDeferred = window.OneSignalDeferred || [];
+  OneSignalDeferred.push(async function(OneSignal) {
+    await OneSignal.init({
+      appId: "2e89b080-11c8-4e0c-b4cd-75a28602fa03",
+      safari_web_id: "web.onesignal.auto.3cbb98e8-d926-4cfe-89ae-1bc86ff7cf70",
+      notifyButton: {
+        enable: true,
+      },
+      allowLocalhostAsSecureOrigin: true,
+      promptOptions: {
+        slidedown: {
+          prompts: [
+            {
+              type: "push",
+              autoPrompt: true,
+              text: {
+                actionMessage: "Recevez des notifications importantes de FLEX !",
+                acceptButton: "Autoriser",
+                cancelButton: "Plus tard",
+                title: "Notifications FLEX"
+              }
+            }
+          ]
+        }
+      }
+    });
+    
+    console.log('✅ OneSignal initialisé');
+  });
+</script>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="logo" onclick="navigateTo('flex.html')">
+                <span class="logo-f">F</span>
+                <span class="logo-lex">LEX</span>
+            </div>
+            <div class="header-right">
+                <div class="amount" id="userBalance">0 F</div>
+                <div class="wallet-icon" onclick="navigateTo('Carte.html')">
+                    <i class="fas fa-wallet"></i>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="shop-nav">
+            <button class="back-btn" onclick="navigateTo('vitrine.html')">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <div class="product-title">Mon Panier</div>
+            <button class="orders-btn" onclick="viewOrders()">
+                <i class="fas fa-history"></i>
+            </button>
+        </nav>
+
+        <!-- Liste des articles -->
+        <section class="cart-section">
+            <div class="cart-items" id="cartItems">
+                <!-- Les articles du panier seront chargés ici -->
+            </div>
+            
+            <!-- SECTION FRAIS DE LIVRAISON DYNAMIQUE -->
+            <div id="deliveryInfo">
+                <!-- Les informations de livraison seront injectées ici dynamiquement -->
+            </div>
+            
+            <div class="cart-total">
+                <div class="total-line">
+                    <span>Sous-total:</span>
+                    <span id="subtotal">0 F</span>
+                </div>
+                <div class="total-line">
+                    <span>Livraison:</span>
+                    <span id="deliveryCost">0 F</span>
+                </div>
+                <div class="total-line total">
+                    <span>Total:</span>
+                    <span id="totalAmount">0 F</span>
+                </div>
+            </div>
+            
+            <button class="buy-btn" onclick="proceedToCheckout()">
+                <i class="fas fa-shopping-bag"></i>
+                Acheter
+            </button>
+            
+            <button class="orders-history-btn" onclick="viewOrders()">
+                <i class="fas fa-clock"></i>
+                Commandes effectuées
+            </button>
+        </section>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+
+    <script>
+        // Configuration Firebase
+        const firebaseConfig = {
+            apiKey: "AIzaSyDwaX8mT0dze3AWY15mQMfbcuAolzCCvvI",
+            authDomain: "flex-421be.firebaseapp.com",
+            projectId: "flex-421be",
+            storageBucket: "flex-421be.firebasestorage.app",
+            messagingSenderId: "836521847175",
+            appId: "1:836521847175:web:e85e459dde8c58975b8b22",
+            measurementId: "G-WMVHCZ6Z7N"
+        };
+
+        // Initialiser Firebase
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+    </script>
+
+    <script src="panier.js"></script>
+</body>
+</html>

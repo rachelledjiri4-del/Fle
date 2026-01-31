@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FLEX - Inscription</title>
+    <link rel="stylesheet" href="Inscription.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- ONE SIGNAL SDK -->
+    <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+    
+    <!-- EMAILJS SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+</head>
+<body>
+    <!-- Solution anti-blocage Netlify -->
+    <script>
+        if (window.performance && window.performance.navigation.type === 2) {
+            window.location.reload();
+        }
+        
+        window.addEventListener('pageshow', function(event) {
+            if (event.persisted) {
+                window.location.reload();
+            }
+        });
+    </script>
+
+    <!-- Splash Screen -->
+    <div class="splash-screen" id="splashScreen">
+        <div class="splash-content">
+            <div class="spinner"></div>
+        </div>
+    </div>
+
+    <!-- Partie 1 : Écran principal d'inscription -->
+    <div class="container screen" id="screen1">
+        <div class="center-buttons">
+            <div class="button-group">
+                <!-- Bouton Inscrivez-vous -->
+                <button class="btn btn-primary btn-large" id="inscrireBtn">
+                    <i class="fas fa-user-plus"></i>
+                    Inscrivez-vous
+                </button>
+                
+                <!-- Bouton Ajouter à l'écran d'accueil -->
+                <button class="btn btn-secondary btn-large" id="addToHomeBtn">
+                    <i class="fas fa-plus-circle"></i>
+                    Ajouter à l'écran d'accueil
+                </button>
+                
+                <!-- Lien Déjà inscrit ? -->
+                <div style="
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    gap: 8px;
+                    margin-top: 25px;
+                    color: rgba(255, 255, 255, 0.9);
+                    font-size: 15px;
+                    text-align: center;
+                ">
+                    <span>Déjà inscrit ?</span>
+                    <button id="loginBtn" style="
+                        background: transparent;
+                        border: none;
+                        color: #FFA95E;
+                        font-weight: 600;
+                        font-size: 15px;
+                        cursor: pointer;
+                        padding: 5px 10px;
+                        border-radius: 4px;
+                        transition: all 0.3s ease;
+                        text-decoration: underline;
+                    ">
+                        Connectez-vous
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Partie 2 : Étape 1 - Nom et numéro SEULEMENT -->
+    <div class="container screen" id="screen2" style="display: none;">
+        <!-- Titre -->
+        <h1 class="auth-title">Inscription</h1>
+        <p class="auth-subtitle">Entrez vos informations pour commencer</p>
+
+        <!-- Formulaire simplifié -->
+        <form class="auth-form" id="step1Form">
+            <div class="form-group">
+                <label class="form-label" for="username">
+                    <i class="fas fa-user"></i> Nom d'utilisateur
+                </label>
+                <input type="text" class="form-input" id="username" 
+                       placeholder="Votre nom d'utilisateur" required>
+                <div class="error-message" id="usernameError"></div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="phone1">
+                    <i class="fas fa-phone"></i> Numéro de téléphone
+                </label>
+                <input type="tel" class="form-input" id="phone1" 
+                       placeholder="Ex: +225 07 12 34 56 78" required>
+                <div class="error-message" id="phone1Error"></div>
+            </div>
+
+            <button type="button" class="btn btn-primary btn-large" id="registerBtn">
+                <span class="btn-text">S'inscrire</span>
+                <div class="btn-loading" style="display: none;">
+                    <i class="fas fa-spinner fa-spin"></i> Inscription...
+                </div>
+            </button>
+        </form>
+
+        <!-- Bouton retour -->
+        <button class="btn btn-back" id="backBtn1">
+            <i class="fas fa-arrow-left"></i> Retour à l'accueil
+        </button>
+    </div>
+
+    <!-- Message de statut -->
+    <div class="status-message" id="statusMessage"></div>
+
+    <!-- FIREBASE SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    
+    <!-- VOTRE SCRIPT -->
+    <script src="Inscription.js"></script>
+</body>
+</html>

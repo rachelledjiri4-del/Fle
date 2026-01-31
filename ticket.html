@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FLEX - Boutique de Tickets Événementiels</title>
+    <link rel="stylesheet" href="ticket.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- MailJS -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+</head>
+<body>
+    
+    <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+    <script>
+      window.OneSignalDeferred = window.OneSignalDeferred || [];
+      OneSignalDeferred.push(async function(OneSignal) {
+        await OneSignal.init({
+          appId: "2e89b080-11c8-4e0c-b4cd-75a28602fa03",
+          safari_web_id: "web.onesignal.auto.3cbb98e8-d926-4cfe-89ae-1bc86ff7cf70",
+          notifyButton: {
+            enable: true,
+          },
+          allowLocalhostAsSecureOrigin: true,
+          promptOptions: {
+            slidedown: {
+              prompts: [
+                {
+                  type: "push",
+                  autoPrompt: true,
+                  text: {
+                    actionMessage: "Recevez des notifications importantes de FLEX !",
+                    acceptButton: "Autoriser",
+                    cancelButton: "Plus tard",
+                    title: "Notifications FLEX"
+                  }
+                }
+              ]
+            }
+          }
+        });
+        
+        console.log('✅ OneSignal initialisé');
+      });
+    </script>
+    
+    <!-- LOADING OVERLAY -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-moto">
+            <i class="fas fa-motorcycle"></i>
+        </div>
+    </div>
+
+    <!-- TOP BAR -->
+    <div class="topbar">
+        <div class="logo" onclick="navigateTo('flex.html')">
+            <span class="logo-f">F</span>
+            <span class="logo-lex">LEX</span>
+        </div>
+        <div class="location">
+            <i class="fas fa-map-marker-alt"></i>
+            <span>Bouaké, Côte d'Ivoire</span>
+        </div>
+        <div class="profile-circle" id="profileCircle">
+            <!-- Photo sera ajoutée dynamiquement -->
+        </div>
+    </div>
+
+    <!-- SEARCH -->
+    <div class="search">
+        <input type="text" placeholder="Rechercher un événement..." id="searchInput">
+    </div>
+
+    <!-- FILTERS -->
+    <div class="filters">
+        <div class="filter active" data-category="all">Toutes</div>
+        <div class="filter" data-category="concerts">Concerts</div>
+        <div class="filter" data-category="festivals">Festivals</div>
+        <div class="filter" data-category="spectacles">Spectacles</div>
+        <div class="filter" data-category="sport">Sport</div>
+    </div>
+
+    <!-- ÉVÉNEMENTS -->
+    <div class="events-container" id="publicationsContainer">
+        <!-- Les événements seront chargés ici dynamiquement -->
+    </div>
+
+    <!-- MODAL DESCRIPTION -->
+    <div class="description-modal" id="descriptionModal">
+        <div class="description-modal-content">
+            <div class="description-modal-header">
+                <h3 class="description-modal-title">Description de l'événement</h3>
+                <button class="close-modal-btn" onclick="closeDescriptionModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="description-modal-body" id="modalDescriptionContent">
+                <!-- Le contenu sera injecté ici -->
+            </div>
+        </div>
+    </div>
+
+    <!-- NAVBAR -->
+    <div class="navbar">
+        <div class="nav-item" onclick="navigateTo('flex.html')">
+            <i class="fas fa-home"></i>
+            <span>Accueil</span>
+        </div>
+
+        <div class="nav-item" onclick="navigateTo('reception-ticket.html')">
+            <i class="fas fa-ticket-alt"></i>
+            <span>Mes tickets</span>
+        </div>
+
+        <div class="home" onclick="navigateTo('ticket.html')">
+            <i class="fas fa-calendar-alt"></i>
+        </div>
+
+        <div class="nav-item" onclick="navigateTo('historique-courses.html')">
+            <i class="fas fa-history"></i>
+            <span>Historique</span>
+        </div>
+
+        <div class="nav-item" onclick="openSideMenu()">
+            <i class="fas fa-user"></i>
+            <span>Mon compte</span>
+        </div>
+    </div>
+
+    <!-- Menu latéral -->
+    <div class="side-menu" id="sideMenu">
+        <div class="menu-header">
+            <div class="profile-section">
+                <div class="profile-image-container">
+                    <div class="profile-image" id="profileImage">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="add-photo-btn" id="addPhotoBtn">
+                        <i class="fas fa-plus"></i>
+                    </div>
+                </div>
+                <div class="user-info">
+                    <h3 id="userName">Chargement...</h3>
+                    <p id="userPhone">Chargement...</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="menu-content">
+            <div class="menu-items">
+                <div class="menu-item" onclick="navigateTo('flex.html')">
+                    <i class="fas fa-home"></i>
+                    <span>Accueil</span>
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+                <div class="menu-item" onclick="navigateTo('Carte.html')">
+                    <i class="fas fa-wallet"></i>
+                    <span>Portefeuille</span>
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+                <div class="menu-item" onclick="navigateTo('publicite.html')">
+                    <i class="fas fa-bullhorn"></i>
+                    <span>Publicité</span>
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+                <div class="menu-item" onclick="navigateTo('Jobs.html')">
+                    <i class="fas fa-briefcase"></i>
+                    <span>Offres d'emplois</span>
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+                <div class="menu-item" onclick="navigateTo('Aide.html')">
+                    <i class="fas fa-question-circle"></i>
+                    <span>Aide et Support</span>
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+                <div class="menu-item" onclick="contactSupport()">
+                    <i class="fas fa-phone"></i>
+                    <span>Nous contacter</span>
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+                <div class="menu-item" onclick="navigateTo('Confidentialite.html')">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Politique de confidentialité</span>
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </div>
+            
+            <div class="logout-section">
+                <button class="logout-btn" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    Se déconnecter
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Overlay pour fermer le menu -->
+    <div class="menu-overlay" id="menuOverlay"></div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+
+    <script>
+        // Configuration Firebase
+        const firebaseConfig = {
+            apiKey: "AIzaSyDwaX8mT0dze3AWY15mQMfbcuAolzCCvvI",
+            authDomain: "flex-421be.firebasestorage.app",
+            projectId: "flex-421be",
+            storageBucket: "flex-421be.firebasestorage.app",
+            messagingSenderId: "836521847175",
+            appId: "1:836521847175:web:e85e459dde8c58975b8b22",
+            measurementId: "G-WMVHCZ6Z7N"
+        };
+
+        // Initialiser Firebase
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+        const auth = firebase.auth();
+    </script>
+
+    <!-- Script principal -->
+    <script src="ticket.js"></script>
+</body>
+</html>

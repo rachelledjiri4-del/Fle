@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FLEX - Checkout</title>
+    <link rel="stylesheet" href="checkout.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    
+    <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+<script>
+  window.OneSignalDeferred = window.OneSignalDeferred || [];
+  OneSignalDeferred.push(async function(OneSignal) {
+    await OneSignal.init({
+      appId: "2e89b080-11c8-4e0c-b4cd-75a28602fa03",
+      safari_web_id: "web.onesignal.auto.3cbb98e8-d926-4cfe-89ae-1bc86ff7cf70",
+      notifyButton: {
+        enable: true,
+      },
+      allowLocalhostAsSecureOrigin: true,
+      promptOptions: {
+        slidedown: {
+          prompts: [
+            {
+              type: "push",
+              autoPrompt: true,
+              text: {
+                actionMessage: "Recevez des notifications importantes de FLEX !",
+                acceptButton: "Autoriser",
+                cancelButton: "Plus tard",
+                title: "Notifications FLEX"
+              }
+            }
+          ]
+        }
+      }
+    });
+    
+    console.log('✅ OneSignal initialisé');
+  });
+</script>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="logo" onclick="navigateTo('flex.html')">
+                <span class="logo-f">F</span>
+                <span class="logo-lex">LEX</span>
+            </div>
+            <div class="header-right">
+                <div class="amount" id="userBalance">0 F</div>
+                <div class="wallet-icon" onclick="navigateTo('Carte.html')">
+                    <i class="fas fa-wallet"></i>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="shop-nav">
+            <button class="back-btn" onclick="navigateTo('panier.html')">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <div class="page-title">Validation</div>
+            <div style="width: 44px;"></div>
+        </nav>
+
+        <!-- Liste des articles -->
+        <section class="checkout-items">
+            <h3>Articles commandés</h3>
+            <div class="items-list" id="itemsList">
+                <!-- Articles chargés dynamiquement -->
+            </div>
+        </section>
+
+        <!-- Livraison -->
+        <section class="delivery-section">
+            <h3>Lieu de livraison</h3>
+            <div class="delivery-options">
+                <label class="delivery-option">
+                    <input type="radio" name="delivery" value="relais" checked>
+                    <span class="checkmark"></span>
+                    Point relais
+                </label>
+                <label class="delivery-option">
+                    <input type="radio" name="delivery" value="domicile">
+                    <span class="checkmark"></span>
+                    Livraison à domicile
+                </label>
+            </div>
+        </section>
+
+        <!-- Heure de livraison -->
+        <section class="time-section">
+            <h3>Heure de livraison</h3>
+            <div class="time-options">
+                <label class="time-option">
+                    <input type="radio" name="time" value="1h" checked>
+                    <span class="checkmark"></span>
+                    Dans 1 heure
+                </label>
+                <label class="time-option custom-time">
+                    <input type="radio" name="time" value="custom">
+                    <span class="checkmark"></span>
+                    Heure personnalisée
+                    <input type="time" class="time-input" id="customTime" disabled>
+                </label>
+            </div>
+        </section>
+
+        <button class="proceed-btn" onclick="proceedToPayment()">
+            <i class="fas fa-credit-card"></i>
+            Procéder au paiement
+        </button>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+
+    <script>
+        // Configuration Firebase
+        const firebaseConfig = {
+            apiKey: "AIzaSyDwaX8mT0dze3AWY15mQMfbcuAolzCCvvI",
+            authDomain: "flex-421be.firebaseapp.com",
+            projectId: "flex-421be",
+            storageBucket: "flex-421be.firebasestorage.app",
+            messagingSenderId: "836521847175",
+            appId: "1:836521847175:web:e85e459dde8c58975b8b22",
+            measurementId: "G-WMVHCZ6Z7N"
+        };
+
+        // Initialiser Firebase
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+    </script>
+
+    <script src="checkout.js"></script>
+</body>
+</html>

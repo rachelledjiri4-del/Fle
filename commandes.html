@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FLEX - Mes Commandes</title>
+    <link rel="stylesheet" href="commandes.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    
+    <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+<script>
+  window.OneSignalDeferred = window.OneSignalDeferred || [];
+  OneSignalDeferred.push(async function(OneSignal) {
+    await OneSignal.init({
+      appId: "2e89b080-11c8-4e0c-b4cd-75a28602fa03",
+      safari_web_id: "web.onesignal.auto.3cbb98e8-d926-4cfe-89ae-1bc86ff7cf70",
+      notifyButton: {
+        enable: true,
+      },
+      allowLocalhostAsSecureOrigin: true,
+      promptOptions: {
+        slidedown: {
+          prompts: [
+            {
+              type: "push",
+              autoPrompt: true,
+              text: {
+                actionMessage: "Recevez des notifications importantes de FLEX !",
+                acceptButton: "Autoriser",
+                cancelButton: "Plus tard",
+                title: "Notifications FLEX"
+              }
+            }
+          ]
+        }
+      }
+    });
+    
+    console.log('✅ OneSignal initialisé');
+  });
+</script>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="logo" onclick="navigateTo('flex.html')">
+                <span class="logo-f">F</span>
+                <span class="logo-lex">LEX</span>
+            </div>
+            <div class="header-right">
+                <div class="amount" id="userBalance">0 F</div>
+                <div class="wallet-icon" onclick="navigateTo('Carte.html')">
+                    <i class="fas fa-wallet"></i>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="shop-nav">
+            <button class="back-btn" onclick="navigateTo('panier.html')">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <div class="page-title">Mes Commandes</div>
+            <div style="width: 44px;"></div>
+        </nav>
+
+        <!-- Liste des commandes -->
+        <section class="orders-section">
+            <div class="orders-list" id="ordersList">
+                <!-- Commandes chargées dynamiquement -->
+            </div>
+            
+            <!-- Détails de la commande sélectionnée -->
+            <div class="order-detail" id="orderDetail" style="display: none;">
+                <div class="order-detail-header">
+                    <h3 id="detailOrderId">Commande #</h3>
+                    <button class="close-detail" onclick="closeOrderDetail()">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                
+                <div class="order-detail-items" id="detailItems">
+                    <!-- Articles de la commande -->
+                </div>
+                
+                <div class="order-detail-info">
+                    <div class="info-line">
+                        <span>Date:</span>
+                        <span id="detailDate">-</span>
+                    </div>
+                    <div class="info-line">
+                        <span>Total:</span>
+                        <span id="detailTotal">-</span>
+                    </div>
+                    <div class="info-line">
+                        <span>Statut:</span>
+                        <span id="detailStatus">-</span>
+                    </div>
+                    <div class="info-line">
+                        <span>Paiement:</span>
+                        <span id="detailPayment">-</span>
+                    </div>
+                </div>
+                
+                <div class="order-actions">
+                    <button class="action-btn download-btn" onclick="downloadOrder()">
+                        <i class="fas fa-download"></i>
+                        Télécharger
+                    </button>
+                    <button class="action-btn print-btn" onclick="printOrder()">
+                        <i class="fas fa-print"></i>
+                        Imprimer
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Message vide -->
+            <div class="empty-orders" id="emptyOrders" style="display: none;">
+                <i class="fas fa-shopping-bag"></i>
+                <h3>Aucune commande</h3>
+                <p>Vous n'avez pas encore passé de commande</p>
+                <button class="shop-btn" onclick="navigateTo('Marche.html')">
+                    Faire des achats
+                </button>
+            </div>
+        </section>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+
+    <script>
+        // Configuration Firebase
+        const firebaseConfig = {
+            apiKey: "AIzaSyDwaX8mT0dze3AWY15mQMfbcuAolzCCvvI",
+            authDomain: "flex-421be.firebaseapp.com",
+            projectId: "flex-421be",
+            storageBucket: "flex-421be.firebasestorage.app",
+            messagingSenderId: "836521847175",
+            appId: "1:836521847175:web:e85e459dde8c58975b8b22",
+            measurementId: "G-WMVHCZ6Z7N"
+        };
+
+        // Initialiser Firebase
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+    </script>
+
+    <script src="commandes.js"></script>
+</body>
+</html>

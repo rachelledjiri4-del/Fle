@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FLEX - Achat de Ticket</title>
+    <link rel="stylesheet" href="ticket-achat.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- LOADING OVERLAY -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-moto">
+            <i class="fas fa-motorcycle"></i>
+        </div>
+    </div>
+
+    <!-- TOP BAR -->
+    <div class="topbar">
+        <button class="back-btn" onclick="navigateTo('ticket.html')">
+            <i class="fas fa-arrow-left"></i>
+        </button>
+        <div class="logo" onclick="navigateTo('flex.html')">
+            <span class="logo-f">F</span>
+            <span class="logo-lex">LEX</span>
+        </div>
+        <div class="balance-display" id="balanceAmount">
+            <i class="fas fa-wallet"></i>
+            <span>0 F</span>
+        </div>
+    </div>
+
+    <!-- CONTENU PRINCIPAL -->
+    <main class="main-container">
+        <!-- Section image de l'événement -->
+        <section class="event-hero">
+            <div class="event-image-container" id="eventImage">
+                <!-- Image chargée dynamiquement -->
+            </div>
+        </section>
+
+        <!-- Section informations -->
+        <section class="event-info-section">
+            <div class="event-header">
+                <h1 class="event-title" id="eventTitle">Chargement...</h1>
+                <div class="event-price" id="eventPrice">0 F</div>
+            </div>
+
+            <!-- Onglets Ticket/Détails -->
+            <div class="tabs-container">
+                <div class="tabs">
+                    <button class="tab active" data-tab="ticket">
+                        <i class="fas fa-ticket-alt"></i>
+                        Ticket
+                    </button>
+                    <button class="tab" data-tab="details">
+                        <i class="fas fa-info-circle"></i>
+                        Détails
+                    </button>
+                </div>
+            </div>
+
+            <!-- Contenu des onglets -->
+            <div class="tab-content">
+                <!-- Onglet TICKET -->
+                <div class="tab-pane active" id="ticket-tab">
+                    <!-- Sélecteur de quantité -->
+                    <div class="quantity-selector">
+                        <div class="quantity-label">
+                            <i class="fas fa-ticket-alt"></i>
+                            Nombre de tickets
+                        </div>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn minus" id="decreaseBtn">
+                                <i class="fas fa-minus"></i>
+                            </button>
+                            <div class="quantity-display" id="quantityDisplay">0</div>
+                            <button class="quantity-btn plus" id="increaseBtn">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Section panier - apparaît quand quantité > 0 -->
+                    <div class="cart-section" id="cartSection">
+                        <div class="cart-header">
+                            <h3>Votre commande</h3>
+                            <button class="close-cart-btn" id="closeCartBtn">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        
+                        <div class="cart-items">
+                            <div class="cart-item">
+                                <div class="item-info">
+                                    <span id="ticketName">Ticket Standard</span>
+                                    <span class="item-price" id="unitPrice">0 F</span>
+                                </div>
+                                <div class="item-quantity">
+                                    <span>Quantité: </span>
+                                    <span id="cartQuantity">0</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="cart-total">
+                            <div class="total-line">
+                                <span>Sous-total</span>
+                                <span id="subtotalPrice">0 F</span>
+                            </div>
+                            <div class="total-line">
+                                <span>Frais de service (10%)</span>
+                                <span id="serviceFeeDisplay">0 F</span>
+                            </div>
+                            <div class="total-line grand-total">
+                                <span>TOTAL</span>
+                                <span id="totalPrice">0 F</span>
+                            </div>
+                        </div>
+
+                        <!-- Bouton Payer -->
+                        <button class="pay-btn" id="payBtn">
+                            <i class="fas fa-lock"></i>
+                            Payer <span id="payAmount">0 F</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Onglet DÉTAILS -->
+                <div class="tab-pane" id="details-tab">
+                    <div class="details-content">
+                        <!-- Description -->
+                        <div class="details-section">
+                            <h3><i class="fas fa-align-left"></i> Description</h3>
+                            <p class="description-text" id="eventDescription">
+                                Chargement de la description...
+                            </p>
+                        </div>
+
+                        <!-- Informations de l'événement -->
+                        <div class="details-section">
+                            <h3><i class="fas fa-calendar-alt"></i> Informations</h3>
+                            <div class="info-grid">
+                                <div class="info-item">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <div>
+                                        <div class="info-label">Lieu</div>
+                                        <div class="info-value" id="eventLocation">Non spécifié</div>
+                                    </div>
+                                </div>
+                                <div class="info-item">
+                                    <i class="fas fa-clock"></i>
+                                    <div>
+                                        <div class="info-label">Date & Heure</div>
+                                        <div class="info-value" id="eventDateTime">--/--/---- --:--</div>
+                                    </div>
+                                </div>
+                                <div class="info-item">
+                                    <i class="fas fa-tag"></i>
+                                    <div>
+                                        <div class="info-label">Catégorie</div>
+                                        <div class="info-value" id="eventCategory">Événement</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Organisateur -->
+                        <div class="details-section">
+                            <h3><i class="fas fa-user-tie"></i> Organisateur</h3>
+                            <div class="organizer-info">
+                                <div class="organizer-logo">F</div>
+                                <div class="organizer-details">
+                                    <div class="organizer-name">FLEX Événements</div>
+                                    <div class="organizer-badge">
+                                        <i class="fas fa-check-circle"></i>
+                                        Organisateur vérifié
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- MODAL DE PAIEMENT -->
+    <div class="payment-modal-overlay" id="paymentModal">
+        <div class="payment-modal">
+            <div class="payment-modal-header">
+                <button class="close-payment-btn" id="closePaymentBtn">
+                    <i class="fas fa-times"></i>
+                </button>
+                <h2>Finaliser votre paiement</h2>
+                <div class="payment-amount">
+                    <span id="paymentModalAmount">0 F</span>
+                </div>
+            </div>
+
+            <div class="payment-modal-body">
+                <div class="payment-instructions">
+                    <div class="instruction-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>Choisissez votre moyen de paiement</h3>
+                    <p>Sélectionnez votre opérateur mobile money</p>
+                </div>
+
+                <!-- Méthodes de paiement CARRÉES -->
+                <div class="payment-methods-grid" id="paymentMethods">
+                    <!-- Les méthodes seront chargées dynamiquement -->
+                </div>
+
+                <!-- Informations de contact -->
+                <div class="contact-info">
+                    <i class="fas fa-phone"></i>
+                    <div>
+                        <div class="contact-label">Pour assistance</div>
+                        <div class="contact-phone">+225 05 55 08 47 58</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="payment-modal-footer">
+                <button class="continue-payment-btn" id="continuePaymentBtn" disabled>
+                    <i class="fas fa-arrow-right"></i>
+                    Continuer vers le paiement
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL REDIRECTION PAIEMENT -->
+    <div class="redirect-modal-overlay" id="redirectModal">
+        <div class="redirect-modal">
+            <div class="redirect-modal-header">
+                <button class="close-redirect-btn" id="closeRedirectBtn">
+                    <i class="fas fa-times"></i>
+                </button>
+                <div class="redirect-icon">
+                    <i class="fas fa-external-link-alt"></i>
+                </div>
+                <h3>Redirection vers le paiement</h3>
+            </div>
+
+            <div class="redirect-modal-body">
+                <div class="redirect-message">
+                    <p><strong>Vous allez être redirigé vers la page de paiement.</strong></p>
+                    <p>Une fois le paiement effectué, revenez sur cette page et cliquez sur "Paiement effectué" pour finaliser votre achat.</p>
+                </div>
+
+                <div class="redirect-link-container">
+                    <a href="#" class="redirect-link" id="paymentLink" target="_blank">
+                        <i class="fas fa-external-link-alt"></i>
+                        Accéder au paiement
+                    </a>
+                </div>
+
+                <div class="payment-note">
+                    <i class="fas fa-info-circle"></i>
+                    <p>Le lien de paiement a été configuré par l'administrateur de l'événement.</p>
+                </div>
+            </div>
+
+            <div class="redirect-modal-footer">
+                <button class="payment-done-btn" id="paymentDoneBtn">
+                    <i class="fas fa-check-circle"></i>
+                    Paiement effectué
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL VALIDATION PAIEMENT (Nouveau) -->
+    <div class="validation-modal-overlay" id="validationModal">
+        <div class="validation-modal">
+            <div class="validation-modal-header">
+                <div class="validation-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h3>Paiement terminé ?</h3>
+            </div>
+
+            <div class="validation-modal-body">
+                <p>Cliquez sur "Valider" seulement si vous avez effectué le paiement avec succès.</p>
+                <p class="validation-amount">Montant: <span id="validationAmount">0 F</span></p>
+                <p class="validation-method">Méthode: <span id="validationMethod">-</span></p>
+            </div>
+
+            <div class="validation-modal-footer">
+                <button class="validate-payment-btn" id="validatePaymentBtn">
+                    <i class="fas fa-check"></i>
+                    Valider le paiement
+                </button>
+                <button class="cancel-validation-btn" id="cancelValidationBtn">
+                    <i class="fas fa-times"></i>
+                    Annuler
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL CONFIRMATION -->
+    <div class="confirmation-modal-overlay" id="confirmationModal">
+        <div class="confirmation-modal">
+            <div class="confirmation-header">
+                <div class="confirmation-icon success">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h2>Paiement confirmé !</h2>
+                <p class="confirmation-subtitle">Votre achat a été enregistré avec succès</p>
+            </div>
+
+            <div class="confirmation-body">
+                <div class="confirmation-details">
+                    <div class="detail-item">
+                        <span>Événement</span>
+                        <strong id="confirmationEvent">Chargement...</strong>
+                    </div>
+                    <div class="detail-item">
+                        <span>Quantité</span>
+                        <strong id="confirmationQuantity">0 ticket(s)</strong>
+                    </div>
+                    <div class="detail-item">
+                        <span>Montant total</span>
+                        <strong id="confirmationAmount">0 F</strong>
+                    </div>
+                </div>
+
+                <div class="confirmation-message">
+                    <i class="fas fa-envelope"></i>
+                    <p><strong>${ticketQuantity} ticket(s)</strong> ont été envoyés dans la section <strong>"Mes tickets"</strong>.</p>
+                </div>
+            </div>
+
+            <div class="confirmation-footer">
+                <button class="btn-primary" onclick="navigateTo('reception-ticket.html')">
+                    <i class="fas fa-ticket-alt"></i>
+                    Voir mes tickets
+                </button>
+                <button class="btn-secondary" onclick="navigateTo('ticket.html')">
+                    <i class="fas fa-calendar-alt"></i>
+                    Voir d'autres événements
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- NAVBAR -->
+    <div class="navbar">
+        <div class="nav-item" onclick="navigateTo('flex.html')">
+            <i class="fas fa-home"></i>
+            <span>Accueil</span>
+        </div>
+
+        <div class="nav-item" onclick="navigateTo('reception-ticket.html')">
+            <i class="fas fa-ticket-alt"></i>
+            <span>Mes tickets</span>
+        </div>
+
+        <div class="home" onclick="navigateTo('ticket.html')">
+            <i class="fas fa-calendar-alt"></i>
+        </div>
+
+        <div class="nav-item" onclick="navigateTo('historique-courses.html')">
+            <i class="fas fa-history"></i>
+            <span>Historique</span>
+        </div>
+
+        <div class="nav-item" onclick="openSideMenu()">
+            <i class="fas fa-user"></i>
+            <span>Mon compte</span>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+
+    <script>
+        // Configuration Firebase
+        const firebaseConfig = {
+            apiKey: "AIzaSyDwaX8mT0dze3AWY15mQMfbcuAolzCCvvI",
+            authDomain: "flex-421be.firebaseapp.com",
+            projectId: "flex-421be",
+            storageBucket: "flex-421be.firebasestorage.app",
+            messagingSenderId: "836521847175",
+            appId: "1:836521847175:web:e85e459dde8c58975b8b22",
+            measurementId: "G-WMVHCZ6Z7N"
+        };
+
+        // Initialiser Firebase
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+        const auth = firebase.auth();
+    </script>
+
+    <script src="ticket-achat.js"></script>
+</body>
+</html>
